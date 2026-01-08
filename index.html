@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria Geométrica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chicle&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shapes"></i> Memoria Geométrica</h1>
+            <p class="subtitle">Asocia cada figura con sus características</p>
+        </header>
+
+        <!-- Pantalla de Inicio -->
+        <div id="startScreen" class="screen active">
+            <div class="screen-content">
+                <div class="game-description">
+                    <h2><i class="fas fa-gamepad"></i> ¿Cómo jugar?</h2>
+                    <ul class="instructions">
+                        <li><i class="fas fa-mouse-pointer"></i> Voltea dos cartas por turno</li>
+                        <li><i class="fas fa-check-circle"></i> Encuentra la figura geométrica con su característica</li>
+                        <li><i class="fas fa-clock"></i> Completa cada nivel antes de que se acabe el tiempo</li>
+                        <li><i class="fas fa-star"></i> Gana puntos por cada pareja correcta</li>
+                    </ul>
+                    
+                    <div class="level-info">
+                        <h3><i class="fas fa-chart-line"></i> Niveles</h3>
+                        <div class="level-cards">
+                            <div class="level-card">
+                                <h4>Nivel 1</h4>
+                                <p>4 parejas</p>
+                                <p>Sin tiempo límite</p>
+                            </div>
+                            <div class="level-card">
+                                <h4>Nivel 2</h4>
+                                <p>6 parejas</p>
+                                <p>Tiempo moderado</p>
+                            </div>
+                            <div class="level-card">
+                                <h4>Nivel 3</h4>
+                                <p>8 parejas</p>
+                                <p>Tiempo reducido</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="playButton" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Comenzar Juego
+                    </button>
+                    <button id="instructionsButton" class="btn btn-secondary">
+                        <i class="fas fa-book"></i> Instrucciones
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Instrucciones -->
+        <div id="instructionsScreen" class="screen">
+            <div class="screen-content">
+                <h2><i class="fas fa-info-circle"></i> Instrucciones Detalladas</h2>
+                
+                <div class="instruction-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Voltear cartas</h3>
+                            <p>Haz clic en dos cartas para voltearlas y revelar su contenido.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Encontrar parejas</h3>
+                            <p>Cada figura geométrica tiene una carta con su descripción. Debes emparejarlas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Completar niveles</h3>
+                            <p>Cada nivel tiene más cartas y menos tiempo. Completa todos los niveles para ganar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Sistema de puntos</h3>
+                            <p>+10 puntos por cada pareja correcta. -2 puntos por cada error. Bonus por terminar rápido.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-examples">
+                    <h3><i class="fas fa-cards"></i> Ejemplo de Cartas</h3>
+                    <div class="example-cards">
+                        <div class="example-card figure">
+                            <div class="card-content">
+                                <div class="shape-circle"></div>
+                                <p class="shape-name">Círculo</p>
+                            </div>
+                        </div>
+                        <div class="example-card description">
+                            <div class="card-content">
+                                <p class="description-text">No tiene lados ni vértices</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="example-note">Estas dos cartas forman una pareja correcta</p>
+                </div>
+                
+                <button id="backButton" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> Volver al Inicio
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Juego -->
+        <div id="gameScreen" class="screen">
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="info-title">Nivel</div>
+                    <div id="levelDisplay" class="info-value level">1</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-title">Tiempo</div>
+                    <div id="timerDisplay" class="info-value timer">00:00</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-title">Puntaje</div>
+                    <div id="scoreDisplay" class="info-value score">0</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-title">Intentos</div>
+                    <div id="attemptsDisplay" class="info-value attempts">0</div>
+                </div>
+            </div>
+            
+            <div id="cardsContainer" class="cards-container"></div>
+            
+            <div class="game-controls">
+                <button id="restartButton" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Reiniciar Nivel
+                </button>
+                <button id="menuButton" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Menú Principal
+                </button>
+            </div>
+            
+            <div id="messageBox" class="message-box"></div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="resultScreen" class="screen">
+            <div class="screen-content result-content">
+                <div id="resultIcon" class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2 id="resultTitle">¡Nivel Completado!</h2>
+                
+                <div class="result-stats">
+                    <div class="stat">
+                        <div class="stat-label">Tiempo Usado</div>
+                        <div id="resultTime" class="stat-value">00:00</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Puntos Obtenidos</div>
+                        <div id="resultScore" class="stat-value">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Parejas Correctas</div>
+                        <div id="resultMatches" class="stat-value">0/0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Nivel Completado</div>
+                        <div id="resultLevel" class="stat-value">1</div>
+                    </div>
+                </div>
+                
+                <div class="result-message" id="resultMessage">
+                    ¡Buen trabajo! Sigue así para completar el siguiente nivel.
+                </div>
+                
+                <div class="button-group">
+                    <button id="nextLevelButton" class="btn btn-primary">
+                        <i class="fas fa-forward"></i> Siguiente Nivel
+                    </button>
+                    <button id="playAgainButton" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Jugar Otra Vez
+                    </button>
+                    <button id="resultMenuButton" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Menú Principal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Memoria Geométrica - Juego educativo de matemáticas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
